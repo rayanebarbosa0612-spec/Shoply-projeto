@@ -1,0 +1,115 @@
+.layout {
+  display: grid;
+  gap: 20px;
+
+  @media (min-width: 800px) {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
+
+.main {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+  background: var(--shoply-surface-2);
+  display: block;
+}
+
+.thumbs {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+  overflow-x: auto;
+}
+
+.thumb {
+  flex: 0 0 64px;
+  height: 64px;
+  padding: 0;
+  overflow: hidden;
+  cursor: pointer;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  &.active {
+    border-color: var(--shoply-accent);
+  }
+}
+
+.category {
+  color: var(--shoply-accent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+h1 {
+  margin: 4px 0;
+  font-size: 24px;
+  line-height: 1.2;
+}
+
+.brand {
+  margin: 0 0 8px;
+}
+
+.rating {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.stars {
+  color: var(--shoply-star);
+  letter-spacing: 1px;
+}
+
+.price {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 12px 0 4px;
+
+  strong {
+    font-size: 28px;
+  }
+}
+
+.off {
+  background: var(--shoply-accent);
+  color: var(--shoply-accent-contrast);
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.stock {
+  margin: 0 0 12px;
+  font-size: 14px;
+}
+
+.desc {
+  color: var(--shoply-muted);
+  line-height: 1.55;
+  margin: 0 0 16px;
+}
+
+.center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 32px 16px;
+}
+
+.state p {
+  margin: 0 0 12px;
+}

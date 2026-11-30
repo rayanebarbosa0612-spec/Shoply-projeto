@@ -1,0 +1,68 @@
+<app-header title="Detalhes" [showBack]="true" backHref="/produtos" />
+
+<ion-content>
+  <div class="page-wrap">
+    @if (loading()) {
+      <div class="center"><ion-spinner name="crescent"></ion-spinner></div>
+    } @else if (error() || !product()) {
+      <div class="center card state">
+        <p>Produto não encontrado.</p>
+        <ion-button size="small" routerLink="/produtos">Voltar aos produtos</ion-button>
+      </div>
+    } @else {
+      @let p = product()!;
+      <div class="layout">
+        <section class="gallery">
+          <img class="main card" [src]="p.images[selected()] ?? p.thumbnail" [alt]="p.title" />
+          @if (p.images.length > 1) {
+            <div class="thumbs">
+              @for (img of p.images; track $index) {
+                <button
+                  type="button"
+                  class="thumb card"
+                  [class.active]="$index === selected()"
+                  (click)="selected.set($index)"
+                  [attr.aria-label]="'Imagem ' + ($index + 1)"
+                >
+                  <img [src]="img" alt="" />
+                </button>
+              }
+            </div>
+          }
+        </section>
+
+        <section class="info">
+          <a class="category" [routerLink]="['/produtos']" [queryParams]="{ categoria: p.category }">{{ p.category | categoria }}</a>
+          <h1>{{ p.title }}</h1>
+          @if (p.brand) {
+            <p class="muted brand">{{ p.brand | uppercase }}</p>
+          }
+          <div class="rating">
+            <span class="stars">{{ p.rating | stars }}</span>
+            <span class="muted">{{ p.rating | number: '1.1-1' }}</span>
+          </div>
+
+          <div class="price">
+            <strong>{{ p.price | discount: p.discountPercentage | brl }}</strong>
+            @if (p.discountPercentage >= 1) {
+              <s class="muted">{{ p.price | brl }}</s>
+              <span class="off">-{{ p.discountPercentage | number: '1.0-0' }}%</span>
+            }
+          </div>
+
+          <p class="stock" [appStockBadge]="p.stock">
+            {{ p.stock > 0 ? p.stock + ' unidades em estoque' : 'Esgotado' }}
+          </p>
+
+          <p class="desc">{{ p.description }}</p>
+
+          <ion-button expand="block" shape="round" [disabled]="p.stock <= 0" (click)="add(p)">
+            <ion-icon slot="start" name="cart-outline"></ion-icon>
+            Adicionar ao carrinho
+          </ion-button>
+          <ion-button expand="block" shape="round" fill="outline" routerLink="/carrinho">Ver carrinho</ion-button>
+        </section>
+      </div>
+    }
+  </div>
+</ion-content>

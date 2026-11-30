@@ -1,0 +1,38 @@
+<app-header title="Shoply" />
+
+<ion-content>
+  <div class="page-wrap">
+    <section class="hero card">
+      <p class="eyebrow">Novidades da semana</p>
+      <h1>Tudo o que você precisa, num só lugar.</h1>
+      <p class="muted">Explore categorias, compare preços e monte o seu carrinho.</p>
+      <ion-button routerLink="/produtos" shape="round">
+        Ver produtos
+        <ion-icon slot="end" name="arrow-forward"></ion-icon>
+      </ion-button>
+    </section>
+
+    <h2>Categorias</h2>
+    <div class="chips">
+      @for (c of categories(); track c.slug) {
+        <ion-chip [routerLink]="['/produtos']" [queryParams]="{ categoria: c.slug }">{{ c.slug | categoria }}</ion-chip>
+      }
+    </div>
+
+    <h2>Mais bem avaliados</h2>
+    @if (loading()) {
+      <div class="center"><ion-spinner name="crescent"></ion-spinner></div>
+    } @else if (error()) {
+      <div class="center card state">
+        <p>Não foi possível carregar os produtos.</p>
+        <ion-button size="small" (click)="load()">Tentar de novo</ion-button>
+      </div>
+    } @else {
+      <div class="grid">
+        @for (p of featured(); track p.id) {
+          <app-product-card [product]="p" />
+        }
+      </div>
+    }
+  </div>
+</ion-content>

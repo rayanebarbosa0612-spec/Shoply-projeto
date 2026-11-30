@@ -1,0 +1,83 @@
+/* Tema Shoply: claro, com destaque laranja */
+:root {
+  --ion-font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --shoply-bg: #f5f6fa;
+  --shoply-surface: #ffffff;
+  --shoply-surface-2: #eceef4;
+  --shoply-border: #dfe2ea;
+  --shoply-text: #1b1f2a;
+  --shoply-muted: #5b6475;
+  --shoply-accent: #e8590c;
+  --shoply-accent-contrast: #ffffff;
+  --shoply-star: #f08c00;
+  --shoply-radius: 16px;
+
+  --ion-background-color: #f5f6fa;
+  --ion-background-color-rgb: 245, 246, 250;
+  --ion-text-color: #1b1f2a;
+  --ion-text-color-rgb: 27, 31, 42;
+  --ion-toolbar-background: #ffffff;
+  --ion-toolbar-color: #1b1f2a;
+  --ion-item-background: #ffffff;
+
+  --ion-color-primary: #e8590c;
+  --ion-color-primary-rgb: 232, 89, 12;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #cc4e0a;
+  --ion-color-primary-tint: #ea6a23;
+}
+
+body {
+  background: var(--shoply-bg);
+  color: var(--shoply-text);
+}
+
+ion-content {
+  --background: var(--shoply-bg);
+  --color: var(--shoply-text);
+}
+
+ion-toolbar {
+  --border-width: 0 0 1px 0;
+  --border-color: var(--shoply-border);
+}
+
+/* Chips de categoria: sempre legíveis */
+ion-chip {
+  --background: var(--shoply-surface);
+  --color: var(--shoply-text);
+  border: 1px solid var(--shoply-border);
+  font-weight: 500;
+}
+
+ion-chip.selected {
+  --background: var(--shoply-accent);
+  --color: var(--shoply-accent-contrast);
+  border-color: var(--shoply-accent);
+  font-weight: 700;
+}
+
+.card {
+  background: var(--shoply-surface);
+  border: 1px solid var(--shoply-border);
+  border-radius: var(--shoply-radius);
+  box-shadow: 0 1px 2px rgba(27, 31, 42, 0.04);
+}
+
+.muted {
+  color: var(--shoply-muted);
+}
+
+.page-wrap {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 12px;
+}

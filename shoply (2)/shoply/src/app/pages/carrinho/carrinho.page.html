@@ -1,0 +1,53 @@
+<app-header title="Carrinho" [showBack]="true" backHref="/produtos" />
+
+<ion-content>
+  <div class="page-wrap">
+    @if (cart.items().length === 0) {
+      <div class="empty card">
+        <h2>Seu carrinho está vazio</h2>
+        <p class="muted">Adicione produtos para vê-los aqui.</p>
+        <ion-button routerLink="/produtos" shape="round">Explorar produtos</ion-button>
+      </div>
+    } @else {
+      <ul class="list">
+        @for (item of cart.items(); track item.product.id) {
+          <li class="row card">
+            <img [src]="item.product.thumbnail" [alt]="item.product.title" />
+            <div class="meta">
+              <a [routerLink]="['/produto', item.product.id]">{{ item.product.title | truncate: 40 }}</a>
+              <span class="muted">
+                {{ item.product.price | discount: item.product.discountPercentage | brl }} cada
+              </span>
+              <strong>
+                {{ item.product.price | discount: item.product.discountPercentage | brl }} × {{ item.qty }}
+              </strong>
+            </div>
+            <div class="qty">
+              <ion-button fill="outline" size="small" (click)="cart.setQty(item.product.id, item.qty - 1)" aria-label="Diminuir">
+                <ion-icon slot="icon-only" name="remove"></ion-icon>
+              </ion-button>
+              <span>{{ item.qty }}</span>
+              <ion-button fill="outline" size="small" (click)="cart.setQty(item.product.id, item.qty + 1)" aria-label="Aumentar">
+                <ion-icon slot="icon-only" name="add"></ion-icon>
+              </ion-button>
+              <ion-button fill="clear" color="danger" size="small" (click)="cart.remove(item.product.id)" aria-label="Remover">
+                <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+              </ion-button>
+            </div>
+          </li>
+        }
+      </ul>
+
+      <section class="summary card">
+        <div class="total">
+          <span class="muted">Total</span>
+          <strong>{{ cart.total() | brl }}</strong>
+        </div>
+        <ion-button expand="block" shape="round" (click)="checkout()">Finalizar compra</ion-button>
+        <ion-button expand="block" shape="round" fill="clear" color="medium" (click)="cart.clear()">
+          Esvaziar carrinho
+        </ion-button>
+      </section>
+    }
+  </div>
+</ion-content>

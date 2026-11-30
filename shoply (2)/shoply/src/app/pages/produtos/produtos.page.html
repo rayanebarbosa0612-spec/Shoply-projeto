@@ -1,0 +1,42 @@
+<app-header title="Produtos" />
+
+<ion-content>
+  <div class="page-wrap">
+    <ion-searchbar
+      [debounce]="400"
+      [value]="query()"
+      placeholder="Buscar produtos"
+      (ionInput)="onSearch($any($event))"
+    ></ion-searchbar>
+
+    <div class="chips">
+      <ion-chip [class.selected]="!categoria()" (click)="selectCategory(null)">Todas</ion-chip>
+      @for (c of categories(); track c.slug) {
+        <ion-chip [class.selected]="categoria() === c.slug" (click)="selectCategory(c.slug)">
+          {{ c.slug | categoria }}
+        </ion-chip>
+      }
+    </div>
+
+    @if (loading()) {
+      <div class="center"><ion-spinner name="crescent"></ion-spinner></div>
+    } @else if (error()) {
+      <div class="center card state">
+        <p>Não foi possível carregar os produtos.</p>
+        <ion-button size="small" (click)="load()">Tentar de novo</ion-button>
+      </div>
+    } @else if (products().length === 0) {
+      <div class="center card state">
+        <p>Nenhum produto encontrado.</p>
+        <p class="muted">Tente outro termo ou escolha outra categoria.</p>
+      </div>
+    } @else {
+      <p class="muted count">{{ products().length }} produtos</p>
+      <div class="grid">
+        @for (p of products(); track p.id) {
+          <app-product-card [product]="p" />
+        }
+      </div>
+    }
+  </div>
+</ion-content>
